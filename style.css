@@ -1,0 +1,342 @@
+/* ==========================================================================
+   1. Reset & Global Variables
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-color: #0b0c10;
+  --panel-color: #12131c;
+  --text-main: #f5f5f7;
+  --text-muted: #8e8e93;
+  --accent: #d4af37; /* Subtle refined gold for active links/accents */
+  --font-display: 'Playfair Display', serif;
+  --font-sans: 'Jost', sans-serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  padding: 2rem 4vw;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   2. Header System
+   ========================================================================== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid #23242a;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.brand-block h1 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+.brand-block h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.brand-block p {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+header .count {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 0.8;
+  color: #1a1b23; /* Ghostly backdrop number */
+  text-shadow: -1px -1px 0 #2c2d35, 1px -1px 0 #2c2d35, -1px 1px 0 #2c2d35, 1px 1px 0 #2c2d35;
+}
+
+/* ==========================================================================
+   3. Filter Toolbar
+   ========================================================================== */
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.filter-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-right: 0.5rem;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid #23242a;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.filter-btn:hover {
+  background-color: #1a1b23;
+  border-color: var(--text-muted);
+}
+
+.filter-btn.active {
+  background-color: var(--text-main);
+  color: var(--bg-color);
+  border-color: var(--text-main);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   4. Gallery Dynamic Grid
+   ========================================================================== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+/* Note: These classes apply when your JS injects structural item wrappers */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: var(--panel-color);
+  aspect-ratio: 4 / 5;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+/* Overlay visible inside cards on hover */
+.item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 12, 16, 0.9) 0%, rgba(11, 12, 16, 0.2) 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.gallery-item:hover .item-overlay {
+  opacity: 1;
+}
+
+.item-overlay h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.item-overlay span {
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   5. Lightbox / Modal Module
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(11, 12, 16, 0.98);
+  display: none; /* Controlled via JS ('flex') */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 2rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Active helper state to switch on via JavaScript */
+.lightbox.active {
+  display: flex;
+  opacity: 1;
+}
+
+.lb-content {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1200px;
+  width: 100%;
+  height: 80vh;
+}
+
+.lb-img-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#lb-img {
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* Interactive Nav Buttons */
+.lb-nav, .lb-close {
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lb-nav {
+  font-size: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.lb-nav:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--accent);
+}
+
+.lb-close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-size: 3rem;
+  line-height: 1;
+  width: 44px;
+  height: 44px;
+}
+
+.lb-close:hover {
+  color: var(--accent);
+  transform: rotate(90deg);
+}
+
+/* Typography Panel details beneath images */
+.lb-info {
+  grid-column: 2;
+  text-align: center;
+  margin-top: -1rem;
+}
+
+.lb-num {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-bottom: 0.25rem;
+}
+
+.lb-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+}
+
+.lb-cat {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  margin-bottom: 0.5rem;
+}
+
+.lb-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   6. Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 768px) {
+  body {
+    padding: 1.5rem 1rem;
+  }
+
+  header {
+    align-items: center;
+  }
+
+  .brand-block h1 {
+    font-size: 2rem;
+  }
+
+  header .count {
+    font-size: 2.5rem;
+  }
+
+  .lb-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 1rem;
+    height: auto;
+  }
+
+  .lb-info {
+    grid-column: 1;
+  }
+
+  .lb-nav {
+    position: absolute;
+    bottom: 45%;
+    transform: translateY(50%);
+    z-index: 1010;
+  }
+
+  .lb-prev { left: 1rem; }
+  .lb-next { right: 1rem; }
+}

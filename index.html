@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Image Gallery — CodeAlpha</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+  <div class="brand-block">
+    <h1>Visual <em>Archive</em></h1>
+    <p>CodeAlpha — Image Gallery</p>
+  </div>
+
+  <div class="count" id="count">12</div>
+</header>
+
+<div class="filters">
+
+  <span class="filter-label">Filter:</span>
+
+  <button class="filter-btn active" data-cat="all">All</button>
+
+  <button class="filter-btn" data-cat="nature">Nature</button>
+
+  <button class="filter-btn" data-cat="architecture">Architecture</button>
+
+  <button class="filter-btn" data-cat="abstract">Abstract</button>
+
+  <button class="filter-btn" data-cat="travel">Travel</button>
+
+</div>
+
+<div class="gallery" id="gallery"></div>
+
+<!-- Lightbox -->
+
+<div class="lightbox" id="lightbox">
+
+  <div class="lb-content">
+
+    <button class="lb-nav lb-prev" id="lb-prev">&#8592;</button>
+
+    <div class="lb-img-wrap">
+      <img id="lb-img" src="" alt="">
+    </div>
+
+    <div class="lb-info">
+
+      <div class="lb-num" id="lb-num"></div>
+
+      <div class="lb-title" id="lb-title"></div>
+
+      <div class="lb-cat" id="lb-cat"></div>
+
+      <div class="lb-desc" id="lb-desc"></div>
+
+    </div>
+
+    <button class="lb-nav lb-next" id="lb-next">&#8594;</button>
+
+  </div>
+
+  <button class="lb-close" id="lb-close">&#215;</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
